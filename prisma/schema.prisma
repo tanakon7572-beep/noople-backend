@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Config {
+  id             String @id @default(cuid())
+  finalQuestion  String @default("แบบเป็นแฟนกันมั้ย")
+  yesText        String @default("เป็น")
+  noText         String @default("ไม่เป็น")
+}
+
+model Slide {
+  id        String   @id @default(cuid())
+  order     Int
+  imageUrl  String
+  caption   String?
+  effect    String   @default("fade")
+  createdAt DateTime @default(now())
+}
+
+model Response {
+  id        String   @id @default(cuid())
+  name      String
+  answer    String
+  createdAt DateTime @default(now())
+}
